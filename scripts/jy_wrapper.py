@@ -184,7 +184,14 @@ class JyProject(JyProjectBase, MediaOpsMixin, TextOpsMixin, VfxOpsMixin, Mocking
                     "hint": "需要配置 remote_host 指向 Windows Export Agent"
                 }
         else:
-            # Windows 本地导出
+            # Windows 本地导出（走仓库自带 auto_exporter 的 GUI 自动化导出）
+            from auto_exporter import auto_export
+            code, info = auto_export(self.name, output_path, resolution, fps)
+            return {
+                "status": "SUCCESS" if code == 0 else "FAILED",
+                "draft_path": os.path.join(self.root, self.name),
+                "info": info,
+            }
 
     @staticmethod
     def get_screen_recorder(output_dir: str = None):
